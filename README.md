@@ -70,26 +70,27 @@ Proyek ini merupakan bagian dari Tugas Akhir Program Studi S1 Informatika, Unive
 ## Instalasi
 
 1. Clone repository
-git clone https://github.com/emalinda7/Prediksi_IPM_JawaTimur_v2.git
-cd Prediksi_IPM_JawaTimur_v2
-
+```
+   git clone https://github.com/emalinda7/Prediksi_IPM_JawaTimur_v2.git
+   cd Prediksi_IPM_JawaTimur_v2
+```
 2. Buat dan aktifkan virtual environment
-
-python -m venv venv
-venv\Scripts\activate
-
+```
+   python -m venv venv
+   venv\Scripts\activate
+```
 3. Install library
-
-pip install -r requirements.txt
-
+```
+   pip install -r requirements.txt
+```
 4. Import database
    - Buat database `ipm_jatim_v2` di MySQL (misalnya lewat phpMyAdmin)
    - Import file `ipm_jatim_v2.sql`
 5. Jalankan aplikasi
-
-python app.py
-
-Buka `http://localhost:5000` di browser.
+```
+   python app.py
+```
+   Buka `http://localhost:5000` di browser.
 
 Konfigurasi koneksi database dapat diatur melalui environment variable `DB_HOST`, `DB_USER`, `DB_PASS`, dan `DB_NAME`.
 
