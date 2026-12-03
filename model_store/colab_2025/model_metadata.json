@@ -1,0 +1,133 @@
+{
+  "model_name": "BiGRU + Region Embedding (direct multi-horizon)",
+  "window_size": 4,
+  "features": [
+    "AHH",
+    "HLS",
+    "RLS",
+    "Pengeluaran per Kapita Riil (Rp)",
+    "IPM"
+  ],
+  "target": "IPM",
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "tahun_asal": 2025,
+  "tahun_prediksi": [
+    2026,
+    2027,
+    2028
+  ],
+  "data_training": "IPM Metode Baru BPS 2010–2024, diperpanjang ke 2025 dengan ΔSP2020",
+  "output_basis": "IPM Hasil Long Form SP2020: IPM_sp2020(tahun asal) + ΔIPM kumulatif",
+  "best_hyperparams": {
+    "units": 8,
+    "emb_dim": 2,
+    "dropout": 0.0,
+    "l2": 0.0,
+    "lr": 0.001,
+    "batch_size": 64
+  },
+  "best_epoch_final": 6,
+  "skor_validasi_final": 0.9963,
+  "n_params": 853,
+  "n_kabupaten": 38,
+  "validation": "Rolling-origin CV, tahun asal uji [2019, 2020, 2021, 2022], seed [0, 1, 2, 3, 4]; hyperparameter & epoch dipilih dari kurva validasi gabungan fold dalam (v + h ≤ O, h ∈ [2, 3]), model akhir dilatih dengan epoch tetap",
+  "cv_rmse_per_horizon": {
+    "1": 0.3101,
+    "2": 0.4609,
+    "3": 0.5575
+  },
+  "cv_mae_per_horizon": {
+    "1": 0.2698,
+    "2": 0.4062,
+    "3": 0.4738
+  },
+  "drift_mae_per_horizon": {
+    "1": 0.2648,
+    "2": 0.3852,
+    "3": 0.4016
+  },
+  "versi_library": {
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "joblib": "1.6.0"
+  },
+  "seleksi": [
+    {
+      "tahun_asal": 2019,
+      "forecast": false,
+      "kombinasi": 5,
+      "epoch": 125,
+      "skor_val": 0.7772,
+      "n_pasangan": 3,
+      "units": 32,
+      "emb_dim": 4,
+      "dropout": 0.1,
+      "l2": 0.001,
+      "lr": 0.0003,
+      "batch_size": 32
+    },
+    {
+      "tahun_asal": 2020,
+      "forecast": false,
+      "kombinasi": 5,
+      "epoch": 130,
+      "skor_val": 0.7612,
+      "n_pasangan": 5,
+      "units": 32,
+      "emb_dim": 4,
+      "dropout": 0.1,
+      "l2": 0.001,
+      "lr": 0.0003,
+      "batch_size": 32
+    },
+    {
+      "tahun_asal": 2021,
+      "forecast": false,
+      "kombinasi": 29,
+      "epoch": 96,
+      "skor_val": 0.7586,
+      "n_pasangan": 7,
+      "units": 8,
+      "emb_dim": 2,
+      "dropout": 0.0,
+      "l2": 0.0,
+      "lr": 0.001,
+      "batch_size": 64
+    },
+    {
+      "tahun_asal": 2022,
+      "forecast": false,
+      "kombinasi": 29,
+      "epoch": 1,
+      "skor_val": 0.8028,
+      "n_pasangan": 9,
+      "units": 8,
+      "emb_dim": 2,
+      "dropout": 0.0,
+      "l2": 0.0,
+      "lr": 0.001,
+      "batch_size": 64
+    },
+    {
+      "tahun_asal": 2025,
+      "forecast": true,
+      "kombinasi": 29,
+      "epoch": 6,
+      "skor_val": 0.9963,
+      "n_pasangan": 15,
+      "units": 8,
+      "emb_dim": 2,
+      "dropout": 0.0,
+      "l2": 0.0,
+      "lr": 0.001,
+      "batch_size": 64
+    }
+  ]
+}

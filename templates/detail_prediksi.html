@@ -1,0 +1,88 @@
+{% from '_infografis.html' import infografis, infografis_style, infografis_script %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detail Prediksi — {{ info.nama_wilayah }} {{ info.tahun_awal }}–{{ info.tahun_akhir }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['IBM Plex Sans','sans-serif'],mono:['IBM Plex Mono','monospace']}}}}</script>
+  <style>
+    *{box-sizing:border-box;}
+    body{font-family:'IBM Plex Sans',sans-serif;
+      background-color:#f1f5f9;
+      background-image:linear-gradient(rgba(148,163,184,.13) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(148,163,184,.13) 1px,transparent 1px);
+      background-size:40px 40px;
+      min-height:100vh;display:flex;flex-direction:column;color:#0f172a;}
+    #site-header{background:#1e293b;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+    .btn-back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+      color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:8px 16px;text-decoration:none;transition:all .2s;}
+    .btn-back:hover{background:#f1f5f9;}
+    .btn-cetak{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+      background:#1e293b;color:#fff;border:none;border-radius:9px;padding:9px 20px;cursor:pointer;transition:all .2s;}
+    .btn-cetak:hover{background:#0f172a;}
+    footer{background:#1e293b;color:#64748b;font-size:11px;font-family:'IBM Plex Mono';
+      padding:16px 24px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+      text-align:center;margin-top:auto;border-top:1px solid #0f172a;}
+    footer .sep{color:#334155;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .fade-up{animation:fadeUp .4s ease forwards;}
+    @media print {
+      body{background:white!important;background-image:none!important;}
+      .no-print,#site-header,nav.publik-nav,footer{display:none!important;}
+      @page{size:A4 portrait;margin:8mm;}
+    }
+  </style>
+  {{ infografis_style() }}
+</head>
+<body>
+
+{% if is_publik %}
+<nav class="publik-nav" style="background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(0,0,0,.06);">
+  <div style="padding:0 1.5rem;height:60px;display:flex;align-items:center;">
+    <img src="{{ url_for('static', filename='Tajuk.png') }}" alt="Logo" style="height:30px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'">
+    <span style="font-size:14px;font-weight:700;color:#0f172a;">IPM Predictor Jawa Timur</span>
+  </div>
+</nav>
+{% else %}
+<header id="site-header">
+  <div class="px-4 md:px-8 py-3 flex items-center">
+    <img src="{{ url_for('static', filename='Tajuk.png') }}" alt="Logo" class="h-9 w-auto object-contain mr-3" onerror="this.style.display='none'">
+    <span class="font-semibold text-sm text-slate-100">IPM Predictor Jawa Timur</span>
+  </div>
+</header>
+{% endif %}
+
+<div class="no-print" style="display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px;">
+  <a href="{{ back_url }}" class="btn-back">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+    </svg>
+    Kembali ke {{ back_label }}
+  </a>
+  <button onclick="window.print()" class="btn-cetak">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+    </svg>
+    Cetak PDF
+  </button>
+</div>
+
+<div class="fade-up" style="padding:0 24px 32px;">
+  {{ infografis(info, 0) }}
+</div>
+
+<footer class="no-print">
+  <span>© IPM Predictor Jawa Timur</span>
+  <span class="sep">·</span>
+  <span>Model BiGRU Multi-Horizon</span>
+  <span class="sep">·</span>
+  <span>Sumber Data: BPS Provinsi Jawa Timur</span>
+</footer>
+
+{{ infografis_script(infos) }}
+</body>
+</html>

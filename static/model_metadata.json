@@ -1,0 +1,11 @@
+{
+  "test_mape_pct": 0.5585,
+  "test_mae_riil": 0.438178,
+  "test_rmse_riil": 0.552656,
+  "train_mape_pct": 0.4889,
+  "train_mae_riil": 0.336482,
+  "train_rmse_riil": 0.461943,
+  "tanggal_latih": "2026-09-21 22:58:35",
+  "total_epochs": 200,
+  "cutoff_year": 2021
+}

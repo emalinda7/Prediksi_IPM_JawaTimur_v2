@@ -1,0 +1,264 @@
+{# ═══════════════════════════════════════════════════════════════════════════
+   Infografis satu simulasi — dipakai detail_prediksi.html & cetak_simulasi.html
+   info = hasil susun_infografis() di app.py
+   ═══════════════════════════════════════════════════════════════════════════ #}
+
+{% macro infografis_style() %}
+<style>
+  .infografis{background:#fff;border:1px solid #d1d5db;border-radius:12px;max-width:900px;margin:0 auto;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.08);}
+  .info-header{padding:26px 130px 20px;text-align:center;border-bottom:3px solid #e5e7eb;position:relative;min-height:120px;}
+  .info-header h1{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:.02em;line-height:1.35;}
+  .info-header .aksen{color:#d97706;}
+  .info-logo{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:84px;height:84px;object-fit:contain;}
+  .info-section{border:1px solid #d1d5db;border-radius:8px;margin:14px 16px;overflow:hidden;}
+  .info-section-header{background:#f9fafb;border-bottom:1px solid #d1d5db;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .info-section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#374151;}
+  .info-section-note{font-size:9.5px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;}
+  .info-section-body{padding:14px 16px;}
+  .profil-grid{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:stretch;}
+  .landmark-img{width:210px;height:100%;min-height:180px;max-height:240px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;background:#f3f4f6;}
+  .profil-desc{font-size:11.5px;color:#374151;line-height:1.65;text-align:justify;}
+  .prediksi-grid{display:grid;grid-template-columns:1fr 270px;gap:16px;align-items:start;}
+  .prediksi-tbl{width:100%;border-collapse:collapse;font-size:11px;}
+  .prediksi-tbl th{padding:7px 8px;background:#f3f4f6;border:1px solid #d1d5db;font-size:9.5px;font-weight:700;text-align:center;color:#6b7280;}
+  .prediksi-tbl td{padding:7px 8px;border:1px solid #d1d5db;text-align:center;color:#374151;font-family:'IBM Plex Mono',monospace;}
+  .prediksi-tbl td:first-child{font-weight:700;}
+  .chart-wrap{position:relative;height:170px;overflow:hidden;}
+  .hasil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 16px;border-top:1px solid #e5e7eb;}
+  .hasil-box{border:1.5px solid #d1d5db;border-radius:8px;padding:10px 12px;text-align:center;}
+  .hasil-tahun{font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;}
+  .hasil-ipm{font-size:24px;font-weight:800;font-family:'IBM Plex Mono',monospace;color:#1d4ed8;line-height:1.2;margin-top:2px;}
+  .hasil-rentang{font-size:9.5px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;margin-top:2px;}
+  .hasil-kat{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;font-size:10px;font-weight:700;}
+  .k-st{background:#dcfce7;color:#16a34a;} .k-t{background:#dbeafe;color:#1d4ed8;} .k-s{background:#fef9c3;color:#ca8a04;} .k-r{background:#fee2e2;color:#dc2626;}
+  .err-tbl{width:100%;border-collapse:collapse;font-size:10.5px;}
+  .err-tbl th{padding:6px 8px;background:#f3f4f6;border:1px solid #e5e7eb;font-size:9px;font-weight:700;color:#6b7280;text-transform:uppercase;text-align:center;}
+  .err-tbl td{padding:6px 8px;border:1px solid #e5e7eb;text-align:center;font-family:'IBM Plex Mono',monospace;color:#374151;}
+  .riwayat-wrap{padding:0 16px 14px;}
+  .riwayat-title{font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;}
+  .riwayat-tbl{width:100%;border-collapse:collapse;font-size:10.5px;}
+  .riwayat-tbl th{padding:7px 8px;background:#f3f4f6;border:1px solid #d1d5db;font-size:9px;font-weight:700;text-align:center;color:#6b7280;text-transform:uppercase;}
+  .riwayat-tbl td{padding:6px 8px;border:1px solid #e5e7eb;text-align:center;color:#374151;font-family:'IBM Plex Mono',monospace;font-size:10px;}
+  .riwayat-tbl tr:nth-child(even) td{background:#fafafa;}
+  .t-up{color:#16a34a;font-weight:700;} .t-down{color:#dc2626;font-weight:700;}
+  .info-footnote{background:#f3f4f6;border-top:1px solid #e5e7eb;padding:9px 18px;font-size:9.5px;color:#6b7280;font-family:'IBM Plex Mono',monospace;line-height:1.55;}
+  /* Cetak: satu infografis muat di satu halaman A4 */
+  @media print{
+    .infografis{box-shadow:none!important;border:none!important;max-width:100%!important;border-radius:0!important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .info-section,.hasil-box{break-inside:avoid;}
+    .info-header{padding:10px 110px 8px;min-height:0;}
+    .info-header h1{font-size:15px;}
+    .info-logo{width:64px;height:64px;}
+    .info-section{margin:5px 8px;}
+    .info-section-header{padding:5px 12px;}
+    .info-section-body{padding:7px 12px;}
+    .profil-grid{grid-template-columns:150px 1fr;gap:10px;}
+    .landmark-img{width:150px;min-height:100px;max-height:135px;}
+    .profil-desc{font-size:9px;line-height:1.4;}
+    .prediksi-tbl th,.prediksi-tbl td{padding:3px 6px;font-size:9px;}
+    .hasil-grid{padding:6px 12px;gap:8px;}
+    .hasil-box{padding:5px 8px;}
+    .hasil-ipm{font-size:18px;}
+    .err-tbl th,.err-tbl td{padding:2px 6px;font-size:8.5px;}
+    .riwayat-wrap{padding:0 8px 6px;}
+    .riwayat-title{font-size:10px;margin-bottom:4px;}
+    .riwayat-tbl th{padding:3px 5px;font-size:7.5px;}
+    .riwayat-tbl td{padding:1px 5px;font-size:8px;}
+    .info-footnote{padding:3px 10px;font-size:7.5px;line-height:1.3;break-inside:avoid;}
+  }
+  @media(max-width:700px){
+    .profil-grid,.prediksi-grid{grid-template-columns:1fr;}
+    .landmark-img{width:100%;}
+    .hasil-grid{grid-template-columns:1fr;}
+    .info-header{padding:20px 16px;}
+    .info-logo{display:none;}
+  }
+</style>
+{% endmacro %}
+
+{% macro kat_cls(k) -%}
+  {%- set k = (k or '')|lower -%}
+  {%- if 'sangat' in k %}k-st{% elif 'tinggi' in k %}k-t{% elif 'sedang' in k %}k-s{% else %}k-r{% endif -%}
+{%- endmacro %}
+
+{% macro infografis(info, idx) %}
+<div class="infografis">
+  <div class="info-header">
+    <h1>
+      INFOGRAFIS PREDIKSI IPM<br>
+      {{ info.jenis }} <span class="aksen">{{ info.nama_pendek|upper }}</span>
+      TAHUN <span class="aksen">{{ info.tahun_awal }}{% if info.tahun_akhir and info.tahun_akhir != info.tahun_awal %}–{{ info.tahun_akhir }}{% endif %}</span>
+    </h1>
+    {% if info.url_logo %}<img src="{{ info.url_logo }}" alt="Logo" class="info-logo" onerror="this.style.display='none'">{% endif %}
+    <div style="height:3px;background:linear-gradient(90deg,#1e3a5f,#3b82f6,#1e3a5f);border-radius:2px;margin-top:14px;"></div>
+  </div>
+
+  <div class="info-section">
+    <div class="info-section-header"><p class="info-section-title">Profil Daerah</p></div>
+    <div class="info-section-body">
+      <div class="profil-grid">
+        {% if info.url_landmark %}
+        <img src="{{ info.url_landmark }}" alt="Landmark" class="landmark-img" onerror="this.style.visibility='hidden'">
+        {% else %}<div class="landmark-img"></div>{% endif %}
+        <p class="profil-desc">{{ info.deskripsi or 'Deskripsi wilayah belum tersedia.' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <div class="info-section-header">
+      <p class="info-section-title">Prediksi IPM</p>
+      <span class="info-section-note">Simulasi {{ info.tgl_simulasi.strftime('%d %b %Y %H:%M') if info.tgl_simulasi else '' }}</span>
+    </div>
+    <div class="info-section-body">
+      <div class="prediksi-grid">
+        <div>
+          <p style="font-size:10.5px;font-weight:700;color:#6b7280;margin-bottom:6px;">Data input {{ info.data_sequence|length }} tahun</p>
+          <table class="prediksi-tbl">
+            <thead><tr><th>Tahun</th><th>AHH</th><th>HLS</th><th>RLS</th><th>Pengeluaran (Rp)</th><th>IPM</th></tr></thead>
+            <tbody>
+              {% for s in info.data_sequence %}
+              <tr>
+                <td>{{ s.tahun if s.tahun is defined else '—' }}</td>
+                <td>{{ '%.2f'|format(s.ahh) if s.ahh is defined and s.ahh is not none else '—' }}</td>
+                <td>{{ '%.2f'|format(s.hls) if s.hls is defined and s.hls is not none else '—' }}</td>
+                <td>{{ '%.2f'|format(s.rls) if s.rls is defined and s.rls is not none else '—' }}</td>
+                <td>{{ '{:,.0f}'.format(s.pengeluaran) if s.pengeluaran is defined and s.pengeluaran is not none else '—' }}</td>
+                <td>{{ '%.2f'|format(s.ipm) if s.ipm is defined and s.ipm is not none else '—' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="6" style="color:#9ca3af;font-style:italic;">Data tidak tersedia</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-info-{{ idx }}"></canvas></div>
+      </div>
+    </div>
+
+    <div class="hasil-grid">
+      {% for p in info.prediksi %}
+      <div class="hasil-box">
+        <p class="hasil-tahun">IPM {{ p.tahun }}</p>
+        <p class="hasil-ipm">{{ '%.2f'|format(p.nilai) if p.nilai is not none else '—' }}</p>
+        {% if p.bawah is not none %}<p class="hasil-rentang">rentang {{ '%.2f'|format(p.bawah) }} – {{ '%.2f'|format(p.atas) }}</p>{% endif %}
+        <span class="hasil-kat {{ kat_cls(p.kategori) }}">{{ p.kategori or '—' }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% set mh = info.stats.horizon or {} %}
+    {% if mh %}
+    <div style="padding:0 16px 14px;">
+      <p style="font-size:10px;color:#6b7280;margin-bottom:6px;">
+        *Galat model pada data uji (out-of-sample)
+        {% if info.stats.id_model %}<span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:#94a3b8;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 6px;margin-left:4px;">Model #{{ info.stats.id_model }}</span>{% endif %}
+      </p>
+      <table class="err-tbl">
+        <thead><tr><th>Horizon</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead>
+        <tbody>
+          {% for p in info.prediksi %}{% set m = mh.get(p.horizon|string) or {} %}
+          <tr>
+            <td style="font-family:'IBM Plex Sans',sans-serif;font-weight:600;">{{ p.horizon }} tahun ({{ p.tahun }})</td>
+            <td>{{ '%.3f'|format(m.mae) if m.mae is not none else '—' }}</td>
+            <td>{{ '%.3f'|format(m.rmse) if m.rmse is not none else '—' }}</td>
+            <td>{{ '%.2f'|format(m.mape) ~ '%' if m.mape is not none else '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="riwayat-wrap">
+    <p class="riwayat-title">Riwayat IPM {{ info.nama_wilayah }}</p>
+    <table class="riwayat-tbl">
+      <thead><tr><th>Tahun</th><th>AHH</th><th>HLS</th><th>RLS</th><th>Pengeluaran (Rp)</th><th>IPM</th><th>Perubahan</th><th>Klasifikasi</th></tr></thead>
+      <tbody>
+        {% for h in info.historis %}
+        <tr>
+          <td style="font-weight:700;">{{ h.tahun }}</td>
+          <td>{{ '%.2f'|format(h.ahh) if h.ahh is not none else '—' }}</td>
+          <td>{{ '%.2f'|format(h.hls) if h.hls is not none else '—' }}</td>
+          <td>{{ '%.2f'|format(h.rls) if h.rls is not none else '—' }}</td>
+          <td>{{ '{:,.0f}'.format(h.pengeluaran) if h.pengeluaran is not none else '—' }}</td>
+          <td style="font-weight:700;">{{ '%.2f'|format(h.ipm) if h.ipm is not none else '—' }}</td>
+          <td>
+            {% if h.tren is not none %}
+              {% if h.tren > 0 %}<span class="t-up">▲ {{ '%.2f'|format(h.tren) }}</span>
+              {% elif h.tren < 0 %}<span class="t-down">▼ {{ '%.2f'|format(-h.tren) }}</span>
+              {% else %}= 0.00{% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ kategori_ipm(h.ipm) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-footnote">
+    Sumber data: BPS Provinsi Jawa Timur. IPM &amp; AHH 2010–2019 = metode baru, 2020 ke atas = Long Form SP2020; kolom Perubahan dihitung pada seri yang sebanding.
+    Rentang = prediksi ± RMSE model pada horizon tersebut (perkiraan kasar, bukan interval kepercayaan). Model BiGRU + Region Embedding.
+  </div>
+</div>
+{% endmacro %}
+
+{% macro infografis_script(infos, ringkas=false) %}
+{# ringkas=true  → grafik hanya beberapa tahun terakhir + prediksi (untuk halaman cetak).
+   ringkas=false → web tampil penuh sejak 2010, otomatis diringkas saat dicetak (Ctrl+P / tombol Cetak). #}
+<script>
+  (function () {
+    const DATA = {{ infos | map(attribute='chart') | list | tojson }};
+    const TAHUN_TERAKHIR_CETAK = 6;      // jumlah tahun aktual yang tampil saat dicetak
+
+    function potong(c, ringkas) {
+      if (!ringkas) return c;
+      const nAktual = c.aktual.filter(v => v !== null).length;
+      const mulai = Math.max(0, nAktual - TAHUN_TERAKHIR_CETAK);
+      return {labels: c.labels.slice(mulai), aktual: c.aktual.slice(mulai), prediksi: c.prediksi.slice(mulai)};
+    }
+
+    const charts = DATA.map((c, i) => {
+      const el = document.getElementById('chart-info-' + i);
+      if (!el || typeof Chart === 'undefined') return null;
+      const d = potong(c, {{ 'true' if ringkas else 'false' }});
+      return new Chart(el.getContext('2d'), {
+        type: 'line',
+        data: { labels: d.labels, datasets: [
+          { label: 'IPM Aktual', data: d.aktual, borderColor: '#374151', backgroundColor: 'transparent', borderWidth: 1.5,
+            pointRadius: 2.5, pointBackgroundColor: '#fff', pointBorderColor: '#374151', tension: .3, spanGaps: false },
+          { label: 'Prediksi', data: d.prediksi, borderColor: '#d97706', backgroundColor: 'transparent', borderWidth: 1.8,
+            borderDash: [4, 3], pointRadius: 3.5, pointBackgroundColor: '#fff', pointBorderColor: '#d97706', tension: .2, spanGaps: true }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: true, position: 'bottom', labels: { font: { size: 9 }, boxWidth: 10, usePointStyle: true } },
+                     tooltip: { callbacks: { label: x => x.raw !== null ? `${x.dataset.label}: ${Number(x.raw).toFixed(2)}` : null } } },
+          scales: { x: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { family: 'IBM Plex Mono', size: 8 }, autoSkip: true, maxTicksLimit: 10, maxRotation: 0 } },
+                    y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { family: 'IBM Plex Mono', size: 8 }, callback: v => v.toFixed(0) } } } }
+      });
+    });
+
+    function terapkan(ringkas) {
+      charts.forEach((ch, i) => {
+        if (!ch) return;
+        const d = potong(DATA[i], ringkas);
+        ch.data.labels = d.labels;
+        ch.data.datasets[0].data = d.aktual;
+        ch.data.datasets[1].data = d.prediksi;
+        ch.update('none');
+      });
+    }
+
+    {% if not ringkas %}
+    // Saat dicetak: tampilkan tahun-tahun terakhir + hasil prediksi; setelah cetak kembali penuh.
+    window.addEventListener('beforeprint', () => terapkan(true));
+    window.addEventListener('afterprint',  () => terapkan(false));
+    const mq = window.matchMedia && window.matchMedia('print');
+    if (mq && mq.addEventListener) mq.addEventListener('change', e => terapkan(e.matches));
+    {% endif %}
+  })();
+</script>
+{% endmacro %}

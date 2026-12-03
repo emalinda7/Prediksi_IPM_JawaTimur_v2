@@ -1,0 +1,277 @@
+{
+ "kunci": {
+  "model": "BiGRU",
+  "max_epochs": 150,
+  "tune_seed": 42,
+  "window": 4,
+  "horizons": [
+   1,
+   2,
+   3
+  ],
+  "select_h": [
+   2,
+   3
+  ],
+  "features": [
+   "AHH",
+   "HLS",
+   "RLS",
+   "Pengeluaran per Kapita Riil (Rp)",
+   "IPM"
+  ]
+ },
+ "trials": [
+  {
+   "units": 4,
+   "emb_dim": 8,
+   "dropout": 0.2,
+   "l2": 1e-05,
+   "lr": 0.0003,
+   "batch_size": 64
+  },
+  {
+   "units": 4,
+   "emb_dim": 8,
+   "dropout": 0.0,
+   "l2": 0.0,
+   "lr": 0.0003,
+   "batch_size": 64
+  },
+  {
+   "units": 16,
+   "emb_dim": 8,
+   "dropout": 0.2,
+   "l2": 0.001,
+   "lr": 0.0003,
+   "batch_size": 16
+  },
+  {
+   "units": 32,
+   "emb_dim": 4,
+   "dropout": 0.2,
+   "l2": 1e-05,
+   "lr": 0.0001,
+   "batch_size": 64
+  },
+  {
+   "units": 32,
+   "emb_dim": 4,
+   "dropout": 0.1,
+   "l2": 0.001,
+   "lr": 0.0003,
+   "batch_size": 32
+  },
+  {
+   "units": 8,
+   "emb_dim": 2,
+   "dropout": 0.0,
+   "l2": 0.0001,
+   "lr": 0.001,
+   "batch_size": 16
+  },
+  {
+   "units": 32,
+   "emb_dim": 8,
+   "dropout": 0.1,
+   "l2": 0.0001,
+   "lr": 0.0001,
+   "batch_size": 64
+  },
+  {
+   "units": 16,
+   "emb_dim": 4,
+   "dropout": 0.0,
+   "l2": 0.001,
+   "lr": 0.0003,
+   "batch_size": 64
+  },
+  {
+   "units": 16,
+   "emb_dim": 8,
+   "dropout": 0.3,
+   "l2": 0.0,
+   "lr": 0.0003,
+   "batch_size": 32
+  },
+  {
+   "units": 8,
+   "emb_dim": 2,
+   "dropout": 0.2,
+   "l2": 0.0,
+   "lr": 0.001,
+   "batch_size": 64
+  },
+  {
+   "units": 32,
+   "emb_dim": 8,
+   "dropout": 0.1,
+   "l2": 0.001,
+   "lr": 0.0003,
+   "batch_size": 16
+  },
+  {
+   "units": 32,
+   "emb_dim": 4,
+   "dropout": 0.0,
+   "l2": 1e-05,
+   "lr": 0.001,
+   "batch_size": 16
+  },
+  {
+   "units": 8,
+   "emb_dim": 2,
+   "dropout": 0.2,
+   "l2": 1e-05,
+   "lr": 0.0001,
+   "batch_size": 16
+  },
+  {
+   "units": 16,
+   "emb_dim": 8,
+   "dropout": 0.3,
+   "l2": 1e-05,
+   "lr": 0.0001,
+   "batch_size": 64
+  },
+  {
+   "units": 16,
+   "emb_dim": 8,
+   "dropout": 0.0,
+   "l2": 1e-05,
+   "lr": 0.001,
+   "batch_size": 64
+  },
+  {
+   "units": 8,
+   "emb_dim": 8,
+   "dropout": 0.3,
+   "l2": 1e-05,
+   "lr": 0.001,
+   "batch_size": 16
+  },
+  {
+   "units": 4,
+   "emb_dim": 8,
+   "dropout": 0.2,
+   "l2": 0.0,
+   "lr": 0.001,
+   "batch_size": 16
+  },
+  {
+   "units": 32,
+   "emb_dim": 2,
+   "dropout": 0.3,
+   "l2": 0.001,
+   "lr": 0.001,
+   "batch_size": 32
+  },
+  {
+   "units": 8,
+   "emb_dim": 8,
+   "dropout": 0.1,
+   "l2": 0.001,
+   "lr": 0.0003,
+   "batch_size": 32
+  },
+  {
+   "units": 16,
+   "emb_dim": 4,
+   "dropout": 0.0,
+   "l2": 0.0,
+   "lr": 0.0001,
+   "batch_size": 16
+  },
+  {
+   "units": 8,
+   "emb_dim": 8,
+   "dropout": 0.2,
+   "l2": 1e-05,
+   "lr": 0.001,
+   "batch_size": 32
+  },
+  {
+   "units": 4,
+   "emb_dim": 8,
+   "dropout": 0.2,
+   "l2": 0.0001,
+   "lr": 0.0003,
+   "batch_size": 32
+  },
+  {
+   "units": 4,
+   "emb_dim": 4,
+   "dropout": 0.3,
+   "l2": 1e-05,
+   "lr": 0.0003,
+   "batch_size": 16
+  },
+  {
+   "units": 8,
+   "emb_dim": 4,
+   "dropout": 0.3,
+   "l2": 0.0,
+   "lr": 0.0001,
+   "batch_size": 32
+  },
+  {
+   "units": 32,
+   "emb_dim": 8,
+   "dropout": 0.0,
+   "l2": 0.0,
+   "lr": 0.001,
+   "batch_size": 16
+  },
+  {
+   "units": 32,
+   "emb_dim": 2,
+   "dropout": 0.3,
+   "l2": 1e-05,
+   "lr": 0.0003,
+   "batch_size": 32
+  },
+  {
+   "units": 4,
+   "emb_dim": 4,
+   "dropout": 0.2,
+   "l2": 0.001,
+   "lr": 0.001,
+   "batch_size": 32
+  },
+  {
+   "units": 8,
+   "emb_dim": 4,
+   "dropout": 0.1,
+   "l2": 0.001,
+   "lr": 0.0001,
+   "batch_size": 16
+  },
+  {
+   "units": 8,
+   "emb_dim": 2,
+   "dropout": 0.0,
+   "l2": 0.0,
+   "lr": 0.001,
+   "batch_size": 64
+  },
+  {
+   "units": 16,
+   "emb_dim": 4,
+   "dropout": 0.2,
+   "l2": 0.0,
+   "lr": 0.001,
+   "batch_size": 32
+  }
+ ],
+ "sidik": {
+  "2016": "97aca7ae22861b08ba3374c04fd69d89d00ba9d7",
+  "2017": "85bd89516be368efd1dddbccff552c2447781824",
+  "2018": "39dbe1f0c747b1272918e45a8d95af3d9d4c4233",
+  "2019": "d5776224ec27591750b16e54eb5c5f9f45546edf",
+  "2020": "4c74ec50b6ac161ab88901c9b14fad12c0950390",
+  "2021": "975f037f783cf861f4f2d33e543264d8764a14dd",
+  "2022": "9e066eb538f6cc3f3eecf0c51dce399528748027",
+  "2023": "9e066eb538f6cc3f3eecf0c51dce399528748027"
+ },
+ "sumber": "colab"
+}

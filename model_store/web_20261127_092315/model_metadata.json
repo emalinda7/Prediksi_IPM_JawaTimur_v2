@@ -1,0 +1,1434 @@
+{
+  "model_name": "BiGRU + Region Embedding (direct multi-horizon)",
+  "sumber": "retraining web",
+  "window_size": 4,
+  "features": [
+    "AHH",
+    "HLS",
+    "RLS",
+    "Pengeluaran per Kapita Riil (Rp)",
+    "IPM"
+  ],
+  "target": "IPM",
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "tahun_asal": 2025,
+  "tahun_prediksi": [
+    2026,
+    2027,
+    2028
+  ],
+  "best_hyperparams": {
+    "units": 8,
+    "emb_dim": 2,
+    "dropout": 0.0,
+    "l2": 0.0,
+    "lr": 0.001,
+    "batch_size": 64
+  },
+  "best_epoch_final": 6,
+  "n_params": 853,
+  "n_kabupaten": 38,
+  "validation": "Nested rolling-origin CV: fold dalam 2016–2023 (30 kombinasi, 150 epoch), fold luar [2019, 2020, 2021, 2022], seed [0, 1, 2, 3, 4]",
+  "seleksi": [
+    {
+      "tahun_asal": 2019,
+      "forecast": false,
+      "kombinasi": 5,
+      "epoch": 125,
+      "skor_val": 0.7772,
+      "n_pasangan": 3,
+      "units": 32,
+      "emb_dim": 4,
+      "dropout": 0.1,
+      "l2": 0.001,
+      "lr": 0.0003,
+      "batch_size": 32
+    },
+    {
+      "tahun_asal": 2020,
+      "forecast": false,
+      "kombinasi": 5,
+      "epoch": 130,
+      "skor_val": 0.7612,
+      "n_pasangan": 5,
+      "units": 32,
+      "emb_dim": 4,
+      "dropout": 0.1,
+      "l2": 0.001,
+      "lr": 0.0003,
+      "batch_size": 32
+    },
+    {
+      "tahun_asal": 2021,
+      "forecast": false,
+      "kombinasi": 29,
+      "epoch": 96,
+      "skor_val": 0.7586,
+      "n_pasangan": 7,
+      "units": 8,
+      "emb_dim": 2,
+      "dropout": 0.0,
+      "l2": 0.0,
+      "lr": 0.001,
+      "batch_size": 64
+    },
+    {
+      "tahun_asal": 2022,
+      "forecast": false,
+      "kombinasi": 29,
+      "epoch": 1,
+      "skor_val": 0.8028,
+      "n_pasangan": 9,
+      "units": 8,
+      "emb_dim": 2,
+      "dropout": 0.0,
+      "l2": 0.0,
+      "lr": 0.001,
+      "batch_size": 64
+    },
+    {
+      "tahun_asal": 2025,
+      "forecast": true,
+      "kombinasi": 29,
+      "epoch": 6,
+      "skor_val": 0.9963,
+      "n_pasangan": 15,
+      "units": 8,
+      "emb_dim": 2,
+      "dropout": 0.0,
+      "l2": 0.0,
+      "lr": 0.001,
+      "batch_size": 64
+    }
+  ],
+  "backtest_rinci": [
+    {
+      "origin": 2019,
+      "seed": 0,
+      "h": 1,
+      "mae": 0.4299,
+      "rmse": 0.4612,
+      "mape": 0.5953
+    },
+    {
+      "origin": 2019,
+      "seed": 0,
+      "h": 2,
+      "mae": 0.6867,
+      "rmse": 0.7164,
+      "mape": 0.956
+    },
+    {
+      "origin": 2019,
+      "seed": 0,
+      "h": 3,
+      "mae": 0.5756,
+      "rmse": 0.6492,
+      "mape": 0.7992
+    },
+    {
+      "origin": 2019,
+      "seed": 1,
+      "h": 1,
+      "mae": 0.4044,
+      "rmse": 0.434,
+      "mape": 0.5599
+    },
+    {
+      "origin": 2019,
+      "seed": 1,
+      "h": 2,
+      "mae": 0.6447,
+      "rmse": 0.6704,
+      "mape": 0.8987
+    },
+    {
+      "origin": 2019,
+      "seed": 1,
+      "h": 3,
+      "mae": 0.5117,
+      "rmse": 0.5813,
+      "mape": 0.7114
+    },
+    {
+      "origin": 2019,
+      "seed": 2,
+      "h": 1,
+      "mae": 0.4224,
+      "rmse": 0.4524,
+      "mape": 0.5857
+    },
+    {
+      "origin": 2019,
+      "seed": 2,
+      "h": 2,
+      "mae": 0.6572,
+      "rmse": 0.685,
+      "mape": 0.9166
+    },
+    {
+      "origin": 2019,
+      "seed": 2,
+      "h": 3,
+      "mae": 0.507,
+      "rmse": 0.5803,
+      "mape": 0.7051
+    },
+    {
+      "origin": 2019,
+      "seed": 3,
+      "h": 1,
+      "mae": 0.4352,
+      "rmse": 0.4651,
+      "mape": 0.6028
+    },
+    {
+      "origin": 2019,
+      "seed": 3,
+      "h": 2,
+      "mae": 0.6864,
+      "rmse": 0.7153,
+      "mape": 0.9555
+    },
+    {
+      "origin": 2019,
+      "seed": 3,
+      "h": 3,
+      "mae": 0.5006,
+      "rmse": 0.5746,
+      "mape": 0.6953
+    },
+    {
+      "origin": 2019,
+      "seed": 4,
+      "h": 1,
+      "mae": 0.4202,
+      "rmse": 0.4477,
+      "mape": 0.5814
+    },
+    {
+      "origin": 2019,
+      "seed": 4,
+      "h": 2,
+      "mae": 0.6557,
+      "rmse": 0.6853,
+      "mape": 0.9143
+    },
+    {
+      "origin": 2019,
+      "seed": 4,
+      "h": 3,
+      "mae": 0.4852,
+      "rmse": 0.5542,
+      "mape": 0.6753
+    },
+    {
+      "origin": 2020,
+      "seed": 0,
+      "h": 1,
+      "mae": 0.2057,
+      "rmse": 0.2547,
+      "mape": 0.2918
+    },
+    {
+      "origin": 2020,
+      "seed": 0,
+      "h": 2,
+      "mae": 0.2482,
+      "rmse": 0.2976,
+      "mape": 0.3407
+    },
+    {
+      "origin": 2020,
+      "seed": 0,
+      "h": 3,
+      "mae": 0.3218,
+      "rmse": 0.4036,
+      "mape": 0.4317
+    },
+    {
+      "origin": 2020,
+      "seed": 1,
+      "h": 1,
+      "mae": 0.2067,
+      "rmse": 0.2538,
+      "mape": 0.293
+    },
+    {
+      "origin": 2020,
+      "seed": 1,
+      "h": 2,
+      "mae": 0.2501,
+      "rmse": 0.2995,
+      "mape": 0.3429
+    },
+    {
+      "origin": 2020,
+      "seed": 1,
+      "h": 3,
+      "mae": 0.3276,
+      "rmse": 0.4112,
+      "mape": 0.4391
+    },
+    {
+      "origin": 2020,
+      "seed": 2,
+      "h": 1,
+      "mae": 0.1999,
+      "rmse": 0.2492,
+      "mape": 0.284
+    },
+    {
+      "origin": 2020,
+      "seed": 2,
+      "h": 2,
+      "mae": 0.2495,
+      "rmse": 0.3015,
+      "mape": 0.3424
+    },
+    {
+      "origin": 2020,
+      "seed": 2,
+      "h": 3,
+      "mae": 0.3328,
+      "rmse": 0.4203,
+      "mape": 0.4461
+    },
+    {
+      "origin": 2020,
+      "seed": 3,
+      "h": 1,
+      "mae": 0.1918,
+      "rmse": 0.2432,
+      "mape": 0.2727
+    },
+    {
+      "origin": 2020,
+      "seed": 3,
+      "h": 2,
+      "mae": 0.2511,
+      "rmse": 0.3037,
+      "mape": 0.3444
+    },
+    {
+      "origin": 2020,
+      "seed": 3,
+      "h": 3,
+      "mae": 0.3358,
+      "rmse": 0.4269,
+      "mape": 0.4498
+    },
+    {
+      "origin": 2020,
+      "seed": 4,
+      "h": 1,
+      "mae": 0.1954,
+      "rmse": 0.2474,
+      "mape": 0.278
+    },
+    {
+      "origin": 2020,
+      "seed": 4,
+      "h": 2,
+      "mae": 0.2507,
+      "rmse": 0.304,
+      "mape": 0.3441
+    },
+    {
+      "origin": 2020,
+      "seed": 4,
+      "h": 3,
+      "mae": 0.3328,
+      "rmse": 0.4242,
+      "mape": 0.4457
+    },
+    {
+      "origin": 2021,
+      "seed": 0,
+      "h": 1,
+      "mae": 0.275,
+      "rmse": 0.3233,
+      "mape": 0.3724
+    },
+    {
+      "origin": 2021,
+      "seed": 0,
+      "h": 2,
+      "mae": 0.514,
+      "rmse": 0.5937,
+      "mape": 0.6895
+    },
+    {
+      "origin": 2021,
+      "seed": 0,
+      "h": 3,
+      "mae": 0.6097,
+      "rmse": 0.7261,
+      "mape": 0.8072
+    },
+    {
+      "origin": 2021,
+      "seed": 1,
+      "h": 1,
+      "mae": 0.2945,
+      "rmse": 0.345,
+      "mape": 0.3988
+    },
+    {
+      "origin": 2021,
+      "seed": 1,
+      "h": 2,
+      "mae": 0.5229,
+      "rmse": 0.6009,
+      "mape": 0.7024
+    },
+    {
+      "origin": 2021,
+      "seed": 1,
+      "h": 3,
+      "mae": 0.5752,
+      "rmse": 0.6839,
+      "mape": 0.76
+    },
+    {
+      "origin": 2021,
+      "seed": 2,
+      "h": 1,
+      "mae": 0.2677,
+      "rmse": 0.3171,
+      "mape": 0.3621
+    },
+    {
+      "origin": 2021,
+      "seed": 2,
+      "h": 2,
+      "mae": 0.4792,
+      "rmse": 0.561,
+      "mape": 0.6437
+    },
+    {
+      "origin": 2021,
+      "seed": 2,
+      "h": 3,
+      "mae": 0.5778,
+      "rmse": 0.6959,
+      "mape": 0.7643
+    },
+    {
+      "origin": 2021,
+      "seed": 3,
+      "h": 1,
+      "mae": 0.2696,
+      "rmse": 0.3176,
+      "mape": 0.3641
+    },
+    {
+      "origin": 2021,
+      "seed": 3,
+      "h": 2,
+      "mae": 0.4942,
+      "rmse": 0.5709,
+      "mape": 0.6634
+    },
+    {
+      "origin": 2021,
+      "seed": 3,
+      "h": 3,
+      "mae": 0.5739,
+      "rmse": 0.6957,
+      "mape": 0.7594
+    },
+    {
+      "origin": 2021,
+      "seed": 4,
+      "h": 1,
+      "mae": 0.2638,
+      "rmse": 0.3145,
+      "mape": 0.3568
+    },
+    {
+      "origin": 2021,
+      "seed": 4,
+      "h": 2,
+      "mae": 0.4577,
+      "rmse": 0.5408,
+      "mape": 0.6141
+    },
+    {
+      "origin": 2021,
+      "seed": 4,
+      "h": 3,
+      "mae": 0.5338,
+      "rmse": 0.6614,
+      "mape": 0.7065
+    },
+    {
+      "origin": 2022,
+      "seed": 0,
+      "h": 1,
+      "mae": 0.1915,
+      "rmse": 0.2264,
+      "mape": 0.263
+    },
+    {
+      "origin": 2022,
+      "seed": 0,
+      "h": 2,
+      "mae": 0.1958,
+      "rmse": 0.2509,
+      "mape": 0.2648
+    },
+    {
+      "origin": 2022,
+      "seed": 0,
+      "h": 3,
+      "mae": 0.8231,
+      "rmse": 0.8613,
+      "mape": 1.0924
+    },
+    {
+      "origin": 2022,
+      "seed": 1,
+      "h": 1,
+      "mae": 0.1697,
+      "rmse": 0.2034,
+      "mape": 0.2335
+    },
+    {
+      "origin": 2022,
+      "seed": 1,
+      "h": 2,
+      "mae": 0.2114,
+      "rmse": 0.2679,
+      "mape": 0.2855
+    },
+    {
+      "origin": 2022,
+      "seed": 1,
+      "h": 3,
+      "mae": 0.3934,
+      "rmse": 0.4595,
+      "mape": 0.5252
+    },
+    {
+      "origin": 2022,
+      "seed": 2,
+      "h": 1,
+      "mae": 0.1728,
+      "rmse": 0.2064,
+      "mape": 0.2368
+    },
+    {
+      "origin": 2022,
+      "seed": 2,
+      "h": 2,
+      "mae": 0.2354,
+      "rmse": 0.2999,
+      "mape": 0.3168
+    },
+    {
+      "origin": 2022,
+      "seed": 2,
+      "h": 3,
+      "mae": 0.5332,
+      "rmse": 0.5842,
+      "mape": 0.7107
+    },
+    {
+      "origin": 2022,
+      "seed": 3,
+      "h": 1,
+      "mae": 0.2406,
+      "rmse": 0.2677,
+      "mape": 0.3286
+    },
+    {
+      "origin": 2022,
+      "seed": 3,
+      "h": 2,
+      "mae": 0.1829,
+      "rmse": 0.2395,
+      "mape": 0.2486
+    },
+    {
+      "origin": 2022,
+      "seed": 3,
+      "h": 3,
+      "mae": 0.4078,
+      "rmse": 0.4725,
+      "mape": 0.5431
+    },
+    {
+      "origin": 2022,
+      "seed": 4,
+      "h": 1,
+      "mae": 0.1395,
+      "rmse": 0.1724,
+      "mape": 0.1923
+    },
+    {
+      "origin": 2022,
+      "seed": 4,
+      "h": 2,
+      "mae": 0.251,
+      "rmse": 0.3147,
+      "mape": 0.3377
+    },
+    {
+      "origin": 2022,
+      "seed": 4,
+      "h": 3,
+      "mae": 0.2179,
+      "rmse": 0.2838,
+      "mape": 0.2935
+    }
+  ],
+  "rmse_per_horizon": {
+    "1": 0.3101,
+    "2": 0.4609,
+    "3": 0.5575
+  },
+  "metrik_per_horizon": {
+    "1": {
+      "mae": 0.2698,
+      "rmse": 0.3101,
+      "mape": 0.3726,
+      "drift_mae": 0.2648,
+      "drift_rmse": 0.2979,
+      "mae_train": 0.2014,
+      "rmse_train": 0.2484,
+      "mape_train": 0.2825
+    },
+    "2": {
+      "mae": 0.4062,
+      "rmse": 0.4609,
+      "mape": 0.5561,
+      "drift_mae": 0.3852,
+      "drift_rmse": 0.4309,
+      "mae_train": 0.3048,
+      "rmse_train": 0.3779,
+      "mape_train": 0.4258
+    },
+    "3": {
+      "mae": 0.4738,
+      "rmse": 0.5575,
+      "mape": 0.6381,
+      "drift_mae": 0.4016,
+      "drift_rmse": 0.463,
+      "mae_train": 0.3683,
+      "rmse_train": 0.4573,
+      "mape_train": 0.5112
+    }
+  },
+  "uji_terakhir": {
+    "tahun_asal": 2022,
+    "sumber": "retraining web, rata-rata 5 seed",
+    "data": [
+      {
+        "nama": "Kabupaten Bangkalan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 65.75,
+        "prediksi": 65.5886
+      },
+      {
+        "nama": "Kabupaten Bangkalan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 66.27,
+        "prediksi": 66.1843
+      },
+      {
+        "nama": "Kabupaten Bangkalan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 67.09,
+        "prediksi": 66.6866
+      },
+      {
+        "nama": "Kabupaten Banyuwangi",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 72.61,
+        "prediksi": 72.4777
+      },
+      {
+        "nama": "Kabupaten Banyuwangi",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 73.11,
+        "prediksi": 73.1054
+      },
+      {
+        "nama": "Kabupaten Banyuwangi",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 73.98,
+        "prediksi": 73.567
+      },
+      {
+        "nama": "Kabupaten Blitar",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 72.49,
+        "prediksi": 72.3869
+      },
+      {
+        "nama": "Kabupaten Blitar",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 73.09,
+        "prediksi": 73.0112
+      },
+      {
+        "nama": "Kabupaten Blitar",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 74.08,
+        "prediksi": 73.4915
+      },
+      {
+        "nama": "Kabupaten Bojonegoro",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 70.85,
+        "prediksi": 70.6541
+      },
+      {
+        "nama": "Kabupaten Bojonegoro",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 71.78,
+        "prediksi": 71.2713
+      },
+      {
+        "nama": "Kabupaten Bojonegoro",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 72.77,
+        "prediksi": 71.7477
+      },
+      {
+        "nama": "Kabupaten Bondowoso",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 67.99,
+        "prediksi": 67.863
+      },
+      {
+        "nama": "Kabupaten Bondowoso",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 68.65,
+        "prediksi": 68.4574
+      },
+      {
+        "nama": "Kabupaten Bondowoso",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 69.15,
+        "prediksi": 68.9239
+      },
+      {
+        "nama": "Kabupaten Gresik",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 77.98,
+        "prediksi": 77.6916
+      },
+      {
+        "nama": "Kabupaten Gresik",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 78.45,
+        "prediksi": 78.3332
+      },
+      {
+        "nama": "Kabupaten Gresik",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 79.21,
+        "prediksi": 78.7795
+      },
+      {
+        "nama": "Kabupaten Jember",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 68.64,
+        "prediksi": 68.5071
+      },
+      {
+        "nama": "Kabupaten Jember",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 69.15,
+        "prediksi": 69.1082
+      },
+      {
+        "nama": "Kabupaten Jember",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 69.79,
+        "prediksi": 69.5926
+      },
+      {
+        "nama": "Kabupaten Jombang",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 74.6,
+        "prediksi": 74.575
+      },
+      {
+        "nama": "Kabupaten Jombang",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 75.1,
+        "prediksi": 75.2097
+      },
+      {
+        "nama": "Kabupaten Jombang",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 75.8,
+        "prediksi": 75.6786
+      },
+      {
+        "nama": "Kabupaten Kediri",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 73.96,
+        "prediksi": 73.9886
+      },
+      {
+        "nama": "Kabupaten Kediri",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 74.44,
+        "prediksi": 74.6158
+      },
+      {
+        "nama": "Kabupaten Kediri",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 75.35,
+        "prediksi": 75.0862
+      },
+      {
+        "nama": "Kabupaten Lamongan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 74.53,
+        "prediksi": 74.551
+      },
+      {
+        "nama": "Kabupaten Lamongan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 75.13,
+        "prediksi": 75.1765
+      },
+      {
+        "nama": "Kabupaten Lamongan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 76.04,
+        "prediksi": 75.6365
+      },
+      {
+        "nama": "Kabupaten Lumajang",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 67.87,
+        "prediksi": 67.4913
+      },
+      {
+        "nama": "Kabupaten Lumajang",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 68.8,
+        "prediksi": 68.0936
+      },
+      {
+        "nama": "Kabupaten Lumajang",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 69.51,
+        "prediksi": 68.5859
+      },
+      {
+        "nama": "Kabupaten Madiun",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 72.97,
+        "prediksi": 72.9269
+      },
+      {
+        "nama": "Kabupaten Madiun",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 73.74,
+        "prediksi": 73.5478
+      },
+      {
+        "nama": "Kabupaten Madiun",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 74.4,
+        "prediksi": 74.0069
+      },
+      {
+        "nama": "Kabupaten Magetan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 75.41,
+        "prediksi": 75.3809
+      },
+      {
+        "nama": "Kabupaten Magetan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 75.87,
+        "prediksi": 76.0169
+      },
+      {
+        "nama": "Kabupaten Magetan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 76.68,
+        "prediksi": 76.4716
+      },
+      {
+        "nama": "Kabupaten Malang",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 72.16,
+        "prediksi": 71.9114
+      },
+      {
+        "nama": "Kabupaten Malang",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 72.68,
+        "prediksi": 72.5263
+      },
+      {
+        "nama": "Kabupaten Malang",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 73.6,
+        "prediksi": 73.0005
+      },
+      {
+        "nama": "Kabupaten Mojokerto",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 75.53,
+        "prediksi": 75.4249
+      },
+      {
+        "nama": "Kabupaten Mojokerto",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 75.98,
+        "prediksi": 76.0576
+      },
+      {
+        "nama": "Kabupaten Mojokerto",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 76.75,
+        "prediksi": 76.5139
+      },
+      {
+        "nama": "Kabupaten Nganjuk",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 73.71,
+        "prediksi": 73.4685
+      },
+      {
+        "nama": "Kabupaten Nganjuk",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 74.23,
+        "prediksi": 74.0925
+      },
+      {
+        "nama": "Kabupaten Nganjuk",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 74.88,
+        "prediksi": 74.5516
+      },
+      {
+        "nama": "Kabupaten Ngawi",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 72.47,
+        "prediksi": 72.2836
+      },
+      {
+        "nama": "Kabupaten Ngawi",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 73.09,
+        "prediksi": 72.9031
+      },
+      {
+        "nama": "Kabupaten Ngawi",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 73.61,
+        "prediksi": 73.3744
+      },
+      {
+        "nama": "Kabupaten Pacitan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 70.19,
+        "prediksi": 69.9003
+      },
+      {
+        "nama": "Kabupaten Pacitan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 70.74,
+        "prediksi": 70.5105
+      },
+      {
+        "nama": "Kabupaten Pacitan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 71.51,
+        "prediksi": 71.0052
+      },
+      {
+        "nama": "Kabupaten Pamekasan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 67.96,
+        "prediksi": 67.5345
+      },
+      {
+        "nama": "Kabupaten Pamekasan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 68.49,
+        "prediksi": 68.1235
+      },
+      {
+        "nama": "Kabupaten Pamekasan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 69.28,
+        "prediksi": 68.6033
+      },
+      {
+        "nama": "Kabupaten Pasuruan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 70.29,
+        "prediksi": 70.214
+      },
+      {
+        "nama": "Kabupaten Pasuruan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 70.73,
+        "prediksi": 70.8297
+      },
+      {
+        "nama": "Kabupaten Pasuruan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 71.39,
+        "prediksi": 71.3117
+      },
+      {
+        "nama": "Kabupaten Ponorogo",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 72.5,
+        "prediksi": 72.3949
+      },
+      {
+        "nama": "Kabupaten Ponorogo",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 73.01,
+        "prediksi": 73.0158
+      },
+      {
+        "nama": "Kabupaten Ponorogo",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 73.96,
+        "prediksi": 73.4952
+      },
+      {
+        "nama": "Kabupaten Probolinggo",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 67.79,
+        "prediksi": 67.5137
+      },
+      {
+        "nama": "Kabupaten Probolinggo",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 68.29,
+        "prediksi": 68.1105
+      },
+      {
+        "nama": "Kabupaten Probolinggo",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 69.09,
+        "prediksi": 68.5767
+      },
+      {
+        "nama": "Kabupaten Sampang",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 64.13,
+        "prediksi": 63.9372
+      },
+      {
+        "nama": "Kabupaten Sampang",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 64.65,
+        "prediksi": 64.5232
+      },
+      {
+        "nama": "Kabupaten Sampang",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 65.16,
+        "prediksi": 65.022
+      },
+      {
+        "nama": "Kabupaten Sidoarjo",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 81.55,
+        "prediksi": 81.5485
+      },
+      {
+        "nama": "Kabupaten Sidoarjo",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 82.31,
+        "prediksi": 82.2055
+      },
+      {
+        "nama": "Kabupaten Sidoarjo",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 82.99,
+        "prediksi": 82.6384
+      },
+      {
+        "nama": "Kabupaten Situbondo",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 69.16,
+        "prediksi": 68.7896
+      },
+      {
+        "nama": "Kabupaten Situbondo",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 69.75,
+        "prediksi": 69.3952
+      },
+      {
+        "nama": "Kabupaten Situbondo",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 70.4,
+        "prediksi": 69.8738
+      },
+      {
+        "nama": "Kabupaten Sumenep",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 68.61,
+        "prediksi": 68.4033
+      },
+      {
+        "nama": "Kabupaten Sumenep",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 69.26,
+        "prediksi": 69.0036
+      },
+      {
+        "nama": "Kabupaten Sumenep",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 70.02,
+        "prediksi": 69.4937
+      },
+      {
+        "nama": "Kabupaten Trenggalek",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 71.73,
+        "prediksi": 71.5252
+      },
+      {
+        "nama": "Kabupaten Trenggalek",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 72.24,
+        "prediksi": 72.1448
+      },
+      {
+        "nama": "Kabupaten Trenggalek",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 73.16,
+        "prediksi": 72.6351
+      },
+      {
+        "nama": "Kabupaten Tuban",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 70.34,
+        "prediksi": 70.1996
+      },
+      {
+        "nama": "Kabupaten Tuban",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 71.23,
+        "prediksi": 70.8163
+      },
+      {
+        "nama": "Kabupaten Tuban",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 72.07,
+        "prediksi": 71.3033
+      },
+      {
+        "nama": "Kabupaten Tulungagung",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 74.61,
+        "prediksi": 74.5822
+      },
+      {
+        "nama": "Kabupaten Tulungagung",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 75.09,
+        "prediksi": 75.2103
+      },
+      {
+        "nama": "Kabupaten Tulungagung",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 75.84,
+        "prediksi": 75.6884
+      },
+      {
+        "nama": "Kota Batu",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 78.18,
+        "prediksi": 77.7504
+      },
+      {
+        "nama": "Kota Batu",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 78.79,
+        "prediksi": 78.388
+      },
+      {
+        "nama": "Kota Batu",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 79.45,
+        "prediksi": 78.8331
+      },
+      {
+        "nama": "Kota Blitar",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 80.63,
+        "prediksi": 80.4607
+      },
+      {
+        "nama": "Kota Blitar",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 81.27,
+        "prediksi": 81.1097
+      },
+      {
+        "nama": "Kota Blitar",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 81.86,
+        "prediksi": 81.5469
+      },
+      {
+        "nama": "Kota Kediri",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 80.44,
+        "prediksi": 80.1104
+      },
+      {
+        "nama": "Kota Kediri",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 81.35,
+        "prediksi": 80.7608
+      },
+      {
+        "nama": "Kota Kediri",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 82.18,
+        "prediksi": 81.209
+      },
+      {
+        "nama": "Kota Madiun",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 82.71,
+        "prediksi": 82.5474
+      },
+      {
+        "nama": "Kota Madiun",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 83.48,
+        "prediksi": 83.2077
+      },
+      {
+        "nama": "Kota Madiun",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 84.09,
+        "prediksi": 83.6319
+      },
+      {
+        "nama": "Kota Malang",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 83.39,
+        "prediksi": 83.2455
+      },
+      {
+        "nama": "Kota Malang",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 84.06,
+        "prediksi": 83.9033
+      },
+      {
+        "nama": "Kota Malang",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 84.93,
+        "prediksi": 84.3169
+      },
+      {
+        "nama": "Kota Mojokerto",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 80.07,
+        "prediksi": 79.8505
+      },
+      {
+        "nama": "Kota Mojokerto",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 80.92,
+        "prediksi": 80.4977
+      },
+      {
+        "nama": "Kota Mojokerto",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 81.51,
+        "prediksi": 80.9404
+      },
+      {
+        "nama": "Kota Pasuruan",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 77.17,
+        "prediksi": 77.0752
+      },
+      {
+        "nama": "Kota Pasuruan",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 77.75,
+        "prediksi": 77.7158
+      },
+      {
+        "nama": "Kota Pasuruan",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 78.37,
+        "prediksi": 78.1595
+      },
+      {
+        "nama": "Kota Probolinggo",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 75.43,
+        "prediksi": 75.0951
+      },
+      {
+        "nama": "Kota Probolinggo",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 76.27,
+        "prediksi": 75.73
+      },
+      {
+        "nama": "Kota Probolinggo",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 76.98,
+        "prediksi": 76.1787
+      },
+      {
+        "nama": "Kota Surabaya",
+        "h": 1,
+        "tahun": 2023,
+        "aktual": 83.45,
+        "prediksi": 83.2737
+      },
+      {
+        "nama": "Kota Surabaya",
+        "h": 2,
+        "tahun": 2024,
+        "aktual": 84.14,
+        "prediksi": 83.9437
+      },
+      {
+        "nama": "Kota Surabaya",
+        "h": 3,
+        "tahun": 2025,
+        "aktual": 85.1,
+        "prediksi": 84.3618
+      }
+    ]
+  },
+  "versi_library": {
+    "tensorflow": "2.21.0"
+  }
+}

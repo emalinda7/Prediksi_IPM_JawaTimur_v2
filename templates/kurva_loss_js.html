@@ -1,0 +1,103 @@
+<script>
+  // ── Helper kurva loss (dipakai retraining.html & dashboard.html) ──────────
+  // Plugin garis vertikal "epoch dipakai"
+  const pluginGarisEpoch = {
+    id: 'garisEpoch',
+    afterDatasetsDraw(chart) {
+      const ep = chart.$epochDipakai;
+      if (!ep || !chart.data.labels || ep > chart.data.labels.length) return;
+      const x = chart.scales.x.getPixelForValue(ep - 1);
+      const { top, bottom } = chart.chartArea;
+      const ctx = chart.ctx;
+      ctx.save();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#b45309'; ctx.font = '600 10px IBM Plex Sans, sans-serif';
+      const teks = `epoch dipakai = ${ep}`;
+      const w = ctx.measureText(teks).width;
+      const tx = (x + 4 + w > chart.chartArea.right) ? x - 4 - w : x + 4;
+      ctx.fillText(teks, tx, top + 11);
+      ctx.restore();
+    }
+  };
+
+  // Dataset standar: 0 train, 1 val, 2 garis acuan (skor 1 = prediksi konstan)
+  function datasetKurvaLoss() {
+    return [
+      { label: 'Train Loss', data: [], borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,.08)',
+        borderWidth: 1.8, pointRadius: 0, tension: .3, fill: true },
+      { label: 'Val Loss', data: [], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,.06)',
+        borderWidth: 1.8, pointRadius: 0, tension: .3, fill: false },
+      { label: 'Garis acuan', data: [], borderColor: '#94a3b8', borderDash: [6, 4],
+        borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0, fill: false, tension: 0 },
+    ];
+  }
+
+  // Isi chart dari loss_curve. Format yang didukung:
+  //  - web baru : train_bt / val_bt (backtest 60 epoch) + epoch_dipakai
+  //  - Colab    : val_loss saja (skor validasi gabungan, 1 = prediksi konstan)
+  //  - web lama : loss + val_loss (epoch dipakai saja)
+  function isiKurvaLoss(chart, lc, epochDipakai) {
+    lc = lc || {};
+    const ds = chart.data.datasets;
+    const ep = lc.epoch_dipakai || epochDipakai || null;
+    let tr, va, acuan = null, mode, note;
+    if ((lc.val_bt || []).length) {
+      mode = 'bt'; tr = lc.train_bt || []; va = lc.val_bt;
+      ds[0].label = 'Train Loss (backtest)';
+      ds[1].label = 'Val Loss (backtest)';
+      let iMin = 0; va.forEach((v, i) => { if (v < va[iMin]) iMin = i; });
+      note = `Kurva backtest dilatih ${va.length} epoch hanya untuk melihat polanya: val loss terendah di epoch ${iMin + 1}, ` +
+             `lalu naik terus walau train loss tetap turun (overfitting). Karena itu model final cukup dilatih ${ep || '—'} epoch (garis oranye, dari hasil tuning Colab). ` +
+             `Loss = MSE ΔIPM terstandarisasi, rata-rata 4 fold.`;
+    } else if (lc.skala === 'validasi_gabungan') {
+      mode = 'gabungan'; tr = lc.loss || []; va = lc.val_loss || []; acuan = 1;
+      ds[0].label = 'Train (model final)';
+      ds[1].label = 'Skor validasi gabungan (tuning)';
+      ds[2].label = 'Skor 1 = setara prediksi konstan';
+      let iMin = 0; va.forEach((v, i) => { if (v < va[iMin]) iMin = i; });
+      note = `Hasil tuning web (sama dengan Colab): skor validasi gabungan konfigurasi terpilih selama ${va.length} epoch ` +
+             `(rata-rata fold dalam, h=2 & 3, dihaluskan). Skor terendah di epoch ${iMin + 1}, jadi model final dilatih ${ep || iMin + 1} epoch (garis oranye). ` +
+             `Di bawah garis abu-abu (1) berarti lebih baik dari prediksi konstan. Train = model final pada skala yang sama.`;
+    } else if (!(lc.loss || []).length && (lc.val_loss || []).length) {
+      mode = 'colab'; tr = []; va = lc.val_loss; acuan = 1;
+      ds[1].label = 'Skor validasi gabungan (tuning Colab)';
+      ds[2].label = 'Skor 1 = setara prediksi konstan';
+      note = `Model Colab: notebook hanya menyimpan skor validasi gabungan saat tuning (${va.length} epoch). ` +
+             `Skor di bawah garis abu-abu (1) berarti lebih baik dari prediksi konstan. Epoch ${ep || '—'} dipakai untuk model final (garis oranye). ` +
+             `Kurva train + val tampil setelah retraining di web.`;
+    } else {
+      mode = 'lama'; tr = lc.loss || []; va = lc.val_loss || [];
+      ds[0].label = 'Train Loss'; ds[1].label = 'Val Loss (rata-rata backtest)';
+      note = 'Train = model final pada seluruh data. Val = rata-rata loss data uji tiap fold backtest. Loss = MSE ΔIPM terstandarisasi. ' +
+             'Lakukan retraining ulang untuk melihat kurva backtest lengkap.';
+    }
+    const n = Math.max(tr.length, va.length);
+    chart.data.labels = Array.from({ length: n }, (_, i) => `${i + 1}`);
+    ds[0].data = tr; ds[0].hidden = !tr.length;
+    ds[1].data = va; ds[1].hidden = false;
+    ds[2].data = (acuan != null && n) ? Array(n).fill(acuan) : []; ds[2].hidden = false;
+    ds[0].pointRadius = ds[1].pointRadius = n > 30 ? 0 : 2;
+    ds[2].pointRadius = 0;                       // garis pembanding tanpa titik
+    chart.$epochDipakai = ep;
+    chart.update();
+    return { mode, n, ep, note };
+  }
+
+  const opsiKurvaLoss = (maxTicks) => ({
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'top', labels: { font: { family: 'IBM Plex Sans', size: 11 }, usePointStyle: true, pointStyle: 'line', boxWidth: 18,
+                filter: (it, data) => (data.datasets[it.datasetIndex].data || []).length > 0 && !data.datasets[it.datasetIndex].hidden } },
+      tooltip: { callbacks: { title: it => it.length ? `Epoch ${it[0].label}` : '',
+                              label: c => c.raw != null ? `${c.dataset.label}: ${Number(c.raw).toFixed(5)}` : null } }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(226,232,240,.4)' }, ticks: { font: { family: 'IBM Plex Mono', size: 9 }, maxTicksLimit: maxTicks || 12 },
+           title: { display: true, text: 'Epoch', font: { size: 10 }, color: '#94a3b8' } },
+      y: { grid: { color: 'rgba(226,232,240,.4)' }, ticks: { font: { family: 'IBM Plex Mono', size: 9 }, callback: v => v.toFixed(2) } }
+    }
+  });
+</script>

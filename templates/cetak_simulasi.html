@@ -1,0 +1,60 @@
+{% from '_infografis.html' import infografis, infografis_style, infografis_script %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Infografis_Simulasi_IPM_{{ infos|length }}_wilayah</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'IBM Plex Sans',sans-serif;background:#e2e8f0;color:#0f172a;}
+    .toolbar{position:sticky;top:0;z-index:10;background:#1e293b;color:#e2e8f0;padding:12px 24px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+    .toolbar p{font-size:13px;}
+    .toolbar small{display:block;font-size:11px;color:#94a3b8;margin-top:2px;}
+    .tb-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:8px;padding:8px 16px;
+      text-decoration:none;cursor:pointer;border:1px solid #475569;background:transparent;color:#e2e8f0;}
+    .tb-btn.primary{background:#3b82f6;border-color:#3b82f6;color:#fff;}
+    .halaman{padding:24px;}
+    .halaman + .halaman{border-top:2px dashed #94a3b8;}
+    .nomor{max-width:900px;margin:0 auto 8px;font-size:11px;color:#64748b;font-family:'IBM Plex Mono',monospace;}
+    @media print{
+      body{background:#fff;}
+      .toolbar,.nomor{display:none!important;}
+      .halaman{padding:0;break-after:page;page-break-after:always;}
+      .halaman:last-child{break-after:auto;page-break-after:auto;}
+      .halaman + .halaman{border-top:none;}
+      @page{size:A4 portrait;margin:8mm;}
+    }
+  </style>
+  {{ infografis_style() }}
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <p><strong>{{ infos|length }} infografis simulasi</strong> siap dicetak (satu simulasi per halaman)</p>
+    <small>Di jendela cetak pilih tujuan <b>"Simpan sebagai PDF"</b> / <b>"Save as PDF"</b>, ukuran kertas A4.</small>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <a href="{{ back_url }}" class="tb-btn">← Kembali</a>
+    <button class="tb-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+</div>
+
+{% for info in infos %}
+<section class="halaman">
+  <p class="nomor">Halaman {{ loop.index }} / {{ infos|length }} · {{ info.nama_wilayah }}</p>
+  {{ infografis(info, loop.index0) }}
+</section>
+{% endfor %}
+
+{{ infografis_script(infos, ringkas=true) }}
+<script>
+  // Buka dialog cetak otomatis setelah semua chart & gambar selesai dimuat
+  window.addEventListener('load', () => setTimeout(() => window.print(), 600));
+</script>
+</body>
+</html>

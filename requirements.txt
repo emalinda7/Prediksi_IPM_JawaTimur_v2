@@ -1,0 +1,8 @@
+# Python 3.10 – 3.13
+flask>=2.2
+mysql-connector-python>=8.0
+tensorflow==2.21.0        # sama dengan versi Colab yang menyimpan model (Keras 3)
+scikit-learn==1.6.1       # sama dengan versi Colab yang menyimpan scaler.pkl
+numpy>=1.26
+pandas>=2.0
+joblib>=1.3

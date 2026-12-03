@@ -1,0 +1,9 @@
+venv/
+venv2/
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/
+migrasi_v2.sql
+PANDUAN.md
